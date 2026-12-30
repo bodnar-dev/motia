@@ -9,3 +9,4 @@ packages:
   - website
   - website/presentations
   - blog
+trustLockfile: true
