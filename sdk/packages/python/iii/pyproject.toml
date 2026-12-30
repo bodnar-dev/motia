@@ -32,6 +32,8 @@ Repository = "https://github.com/iii-hq/iii"
 
 [tool.uv.sources]
 iii-helpers = { path = "../helpers", editable = true }
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.12.1/424be8d5-5328-4395-b590-a689d31afd4b/c2f72431-26bc-487b-949a-dfbe69942ce1/anyio-4.12.1-py3-none-any.whl" }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.5.20/728eb6c6-61ad-47be-a86e-a296016dcb6f/8e2d6836-f1d1-4f65-ab74-91896742d8a8/certifi-2026.5.20-py3-none-any.whl" }
 
 [project.optional-dependencies]
 dev = [
@@ -43,6 +45,12 @@ dev = [
     "mypy>=1.8",
     "ruff>=0.2",
     "griffe>=1.0",
+]
+
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2026.5.20",
 ]
 
 [tool.hatch.build.targets.wheel]

@@ -27,8 +27,18 @@ dependencies = [
 Homepage = "https://github.com/iii-hq/iii"
 Repository = "https://github.com/iii-hq/iii"
 
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "anyio==4.13.0",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2026.5.20",
+]
+
 [tool.uv.sources]
 iii-helpers = { path = "../helpers", editable = true }
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.13.0/3ca7f004-aab8-40b1-97d2-b80077d10cc9/ac34d26f-edf6-41e8-80ec-8e416c9bec8e/anyio-4.13.0-py3-none-any.whl" }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.5.20/728eb6c6-61ad-47be-a86e-a296016dcb6f/8e2d6836-f1d1-4f65-ab74-91896742d8a8/certifi-2026.5.20-py3-none-any.whl" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/iii_observability"]
